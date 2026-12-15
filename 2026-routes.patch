@@ -1,0 +1,119 @@
+From 6cfbb3dcd3433459a1d4897fcd4b19845621b305 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 15 Dec 2026 10:35:02 +0000
+Subject: [PATCH] Add 2026 routes to component registry
+
+Load the entries-page components on /edition-01, and the single-page
+components on /entries-2026/* and /winners-2026/*. Sort winners for
+next/previous on /winners-2026/* too. Rebuild dist.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_014ztrD2CspaANEN2PeTqPPu
+---
+ dist/chunks/entry-cms-item-page-OL6WQQYZ.js      |  1 +
+ dist/index.js                                    |  2 +-
+ src/config/component-registry.ts                 | 16 ++++++++--------
+ .../entries (single)/entry-cms-item-page.ts      |  2 +-
+ 4 files changed, 11 insertions(+), 10 deletions(-)
+ create mode 100644 dist/chunks/entry-cms-item-page-OL6WQQYZ.js
+
+diff --git a/dist/chunks/entry-cms-item-page-OL6WQQYZ.js b/dist/chunks/entry-cms-item-page-OL6WQQYZ.js
+new file mode 100644
+index 0000000..13eb92a
+--- /dev/null
++++ b/dist/chunks/entry-cms-item-page-OL6WQQYZ.js
+@@ -0,0 +1 @@
++import{a as m}from"./chunk-5OJB5WQZ.js";var u='[custom_action="cms_list"]',d=".w-dyn-list",S=()=>{let e=Array.from(document.querySelectorAll(u));if(e.length<=1)return e[0]??null;let[t,...s]=e;return s.forEach(o=>{for(;o.firstElementChild;)t.appendChild(o.firstElementChild);let i=o.closest(d);i instanceof HTMLElement&&(i.style.display="none")}),t},f=()=>{if(!m(["/winners/*","/winners-2026/*"]))return;let e={CMS_LIST:u,CMS_CATEGORY:"cms-category",CMS_POSITION:"cms-position"},t=document.querySelector(e.CMS_LIST);if(!t){console.error("CMS list not found");return}let o=Array.from(t.children).sort((i,r)=>{let l=i.getAttribute(e.CMS_CATEGORY)||"",n=r.getAttribute(e.CMS_CATEGORY)||"",c=parseInt(i.getAttribute(e.CMS_POSITION)||"0",10),a=parseInt(r.getAttribute(e.CMS_POSITION)||"0",10);return l!==n?l.localeCompare(n):c-a});o.forEach(i=>{t.appendChild(i)}),console.log("Sorted items:",o)},h=()=>{console.log("Initializing entry page navigation");let e=S();if(!e){console.error("CMS list not found");return}f();let t=document.querySelector('[custom_action="btn_next_cms"]'),s=document.querySelector('[custom_action="btn_prev_cms"]');if(!t||!s){console.error("CMS elements missing - ",{list:e,nextButton:t,prevButton:s});return}let o=Array.from(e.querySelectorAll("a")).map(n=>n.pathname).filter(Boolean),i=window.location.pathname,r=o.indexOf(i),l=n=>{try{let c=document.createElement("link");c.rel="prefetch",c.href=n,c.type="text/html",document.querySelector(`link[href="${n}"]`)||document.head.appendChild(c)}catch(c){console.error("Error adding preload link:",c)}};if(r===0&&s)s.style.display="none";else if(s&&r>0){let n=o[r-1];s.href=n,l(n)}if(r===o.length-1&&t)t.style.display="none";else if(t&&r>=0&&r<o.length-1){let n=o[r+1];t.href=n,l(n)}};export{h as entryCMSItemPage};
+diff --git a/dist/index.js b/dist/index.js
+index 8ee0012..929f683 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -1 +1 @@
+-import{a as p}from"./chunks/chunk-5OJB5WQZ.js";var c={global:[{id:"nav",loader:()=>import("./chunks/nav-WAWYKQVA.js"),initFunction:"initNav",displayName:"Navigation",selector:"#navbar"},{id:"logo-marquee",loader:()=>import("./chunks/logo-marquee-XDJ4GODR.js"),initFunction:"initLogoMarquee",displayName:"Logo Marquee"},{id:"phase-control",loader:()=>import("./chunks/phase-control-6VLIDUFF.js"),initFunction:"initPhaseControl",displayName:"Phase Control"},{id:"contact-modal",loader:()=>import("./chunks/contact-modal-TEROB5LC.js"),initFunction:"initContactModal",displayName:"Contact Modal",selector:"#contact-modal"},{id:"klaviyo-styling",loader:()=>import("./chunks/klaviyo-styling-XPNEGF67.js"),initFunction:"initKlaviyoStyling",displayName:"Klaviyo Forms"},{id:"external-links",loader:()=>import("./chunks/handle-external-links-OFWCR3T4.js"),initFunction:"handleExternalLinks",displayName:"External Links Handler"}],pageSpecific:[{id:"intro-animation",loader:()=>import("./chunks/intro-scene-QA37JT5G.js"),initFunction:"initIntroAnimation",routes:"/",selector:'[data-section="hero"]',displayName:"Intro Animation"},{id:"prizes-bg-marquee",loader:()=>import("./chunks/image-marquee-2DVT4N32.js"),initFunction:"initPrizesBgMarquee",routes:"/",displayName:"Prizes Background Marquee"},{id:"cash-prizes",loader:()=>import("./chunks/cash-prizes-J5JM4RPV.js"),initFunction:"initCashPrizes",routes:"/",displayName:"Cash Prizes Animation"},{id:"parallax-bg",loader:()=>import("./chunks/parallax-bg-5UOOGTZD.js"),initFunction:"initParallaxBackground",routes:"/",displayName:"Parallax Background"},{id:"email-signup",loader:()=>import("./chunks/email-signup-section-7YFCP75T.js"),initFunction:"initEmailSignupSection",routes:"/",displayName:"Email Signup Section"},{id:"competition-dates",loader:()=>import("./chunks/competition-dates-M2YICH4I.js"),initFunction:"initCompetitionDates",routes:"/",displayName:"Competition Dates"},{id:"category-layout",loader:()=>import("./chunks/categories-SUBKRR7H.js"),initFunction:"initCategoryLayout",routes:"/",displayName:"Category Layout"},{id:"inspiration-slider",loader:()=>import("./chunks/inspiration-KXS2JH3S.js"),initFunction:"initInspirationImageSlider",routes:"/",displayName:"Inspiration Slider"},{id:"home-filters",loader:()=>import("./chunks/filters-E7CYKL2C.js"),initFunction:"initFilters",routes:"/",displayName:"Home Page Filters"},{id:"categories-animation",loader:()=>import("./chunks/categories-animation-MIMDD4FS.js"),initFunction:"default",routes:"/",displayName:"Categories Animation"},{id:"section-renderer",loader:()=>import("./chunks/section-renderer-6WD7LGXD.js"),initFunction:"initSectionRenderer",routes:["/entries"],displayName:"Section Renderer"},{id:"entries-list-merge",loader:()=>import("./chunks/entries-list-merge-BNL5H6VV.js"),initFunction:"initEntriesListMerge",routes:["/entries","/entries-copy"],displayName:"Entries List Merge"},{id:"featured-entries-limit",loader:()=>import("./chunks/featured-entries-limit-QF6HLLEQ.js"),initFunction:"initFeaturedEntriesLimit",routes:["/entries","/entries-copy"],displayName:"Featured Entries Limit"},{id:"winner-position",loader:()=>import("./chunks/winners-7C5YFEZ5.js"),initFunction:"initWinnerItemPosition",routes:["/entries","/entries-copy"],displayName:"Winner Item Position"},{id:"entries-filters",loader:()=>import("./chunks/filters-E7CYKL2C.js"),initFunction:"initFilters",routes:["/entries","/entries-copy"],displayName:"Entries Page Filters"},{id:"entries-swiper",loader:()=>import("./chunks/image-swipers-65HDAFMH.js"),initFunction:"initSwiper",routes:["/entries","/entries-copy"],displayName:"Entries Swiper",args:["featured-entries"]},{id:"page-top-padding",loader:()=>import("./chunks/page-utils-SYCS7NTP.js"),initFunction:"setPagePageTopPadding",routes:["/entries/*","/winners/*"],displayName:"Page Top Padding"},{id:"entry-cms-page",loader:()=>import("./chunks/entry-cms-item-page-T5Q5KP2S.js"),initFunction:"entryCMSItemPage",routes:["/entries/*","/winners/*"],displayName:"Entry CMS Item Page"},{id:"thank-you",loader:()=>import("./chunks/thank-you-OA5ZHJZO.js"),initFunction:"initThankYou",routes:"/thank-you",displayName:"Thank You Page"}]};var h=e=>e.routes&&!p(e.routes)?{should:!1,reason:`Route mismatch (current: ${window.location.pathname})`}:e.selector&&!document.querySelector(e.selector)?{should:!1,reason:`Selector not found: ${e.selector}`}:{should:!0},F=async(e,o={})=>{let{maxRetries:n=1,retryDelay:r=1e3,debug:i=!1}=o,s=e.displayName||e.id,{should:u,reason:d}=h(e);if(!u)return i&&console.log(`[AsyncLoader] Skipping ${s}: ${d}`),{id:e.id,success:!0,skipped:!0,skipReason:d};let t=null,a=0;for(;a<=n;)try{i&&a>0&&console.log(`[AsyncLoader] Retry attempt ${a} for ${s}`);let m=(await e.loader())[e.initFunction];if(typeof m!="function")throw new Error(`Init function "${e.initFunction}" not found or not a function in module`);return e.args&&e.args.length>0?m(...e.args):m(),i&&console.log(`[AsyncLoader] Successfully loaded ${s}`),{id:e.id,success:!0}}catch(l){t=l,a++,a<=n&&await new Promise(m=>setTimeout(m,r))}return console.error(`[AsyncLoader] Failed to load ${s} after ${n+1} attempts:`,t),{id:e.id,success:!1,error:t}},y=async(e,o={})=>{let{debug:n=!1}=o;n&&console.log(`[AsyncLoader] Starting to load ${e.length} components in parallel`);let i=(await Promise.allSettled(e.map(t=>F(t,o)))).map((t,a)=>{if(t.status==="fulfilled")return t.value;let l=e[a];return console.error(`[AsyncLoader] Unexpected error loading ${l.displayName||l.id}:`,t.reason),{id:l.id,success:!1,error:t.reason,skipped:!1}}),s=i.filter(t=>t.success&&t.skipped!==!0).length,u=i.filter(t=>t.skipped===!0).length,d=i.filter(t=>t.success===!1).length;return(n||d>0)&&console.log(`[AsyncLoader] Load summary: ${s} successful, ${u} skipped, ${d} failed`),i},g=async(e,o={})=>{let n=e.filter(r=>r.routes?p(r.routes):!1);return y(n,o)},f=async(e,o={})=>y(e,o);var C=()=>new Promise(e=>{document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>e()):e()});console.log("Index.ts loaded");C().then(async()=>{let[e,o]=await Promise.all([f(c.global,{maxRetries:1,debug:!0}),g(c.pageSpecific,{maxRetries:1,debug:!0})]),r=[...e,...o].filter(i=>!i.success);r.length>0&&console.error("[App] Some components failed to load:",r.map(i=>i.id))});
++import{a as p}from"./chunks/chunk-5OJB5WQZ.js";var c={global:[{id:"nav",loader:()=>import("./chunks/nav-WAWYKQVA.js"),initFunction:"initNav",displayName:"Navigation",selector:"#navbar"},{id:"logo-marquee",loader:()=>import("./chunks/logo-marquee-XDJ4GODR.js"),initFunction:"initLogoMarquee",displayName:"Logo Marquee"},{id:"phase-control",loader:()=>import("./chunks/phase-control-6VLIDUFF.js"),initFunction:"initPhaseControl",displayName:"Phase Control"},{id:"contact-modal",loader:()=>import("./chunks/contact-modal-TEROB5LC.js"),initFunction:"initContactModal",displayName:"Contact Modal",selector:"#contact-modal"},{id:"klaviyo-styling",loader:()=>import("./chunks/klaviyo-styling-XPNEGF67.js"),initFunction:"initKlaviyoStyling",displayName:"Klaviyo Forms"},{id:"external-links",loader:()=>import("./chunks/handle-external-links-OFWCR3T4.js"),initFunction:"handleExternalLinks",displayName:"External Links Handler"}],pageSpecific:[{id:"intro-animation",loader:()=>import("./chunks/intro-scene-QA37JT5G.js"),initFunction:"initIntroAnimation",routes:"/",selector:'[data-section="hero"]',displayName:"Intro Animation"},{id:"prizes-bg-marquee",loader:()=>import("./chunks/image-marquee-2DVT4N32.js"),initFunction:"initPrizesBgMarquee",routes:"/",displayName:"Prizes Background Marquee"},{id:"cash-prizes",loader:()=>import("./chunks/cash-prizes-J5JM4RPV.js"),initFunction:"initCashPrizes",routes:"/",displayName:"Cash Prizes Animation"},{id:"parallax-bg",loader:()=>import("./chunks/parallax-bg-5UOOGTZD.js"),initFunction:"initParallaxBackground",routes:"/",displayName:"Parallax Background"},{id:"email-signup",loader:()=>import("./chunks/email-signup-section-7YFCP75T.js"),initFunction:"initEmailSignupSection",routes:"/",displayName:"Email Signup Section"},{id:"competition-dates",loader:()=>import("./chunks/competition-dates-M2YICH4I.js"),initFunction:"initCompetitionDates",routes:"/",displayName:"Competition Dates"},{id:"category-layout",loader:()=>import("./chunks/categories-SUBKRR7H.js"),initFunction:"initCategoryLayout",routes:"/",displayName:"Category Layout"},{id:"inspiration-slider",loader:()=>import("./chunks/inspiration-KXS2JH3S.js"),initFunction:"initInspirationImageSlider",routes:"/",displayName:"Inspiration Slider"},{id:"home-filters",loader:()=>import("./chunks/filters-E7CYKL2C.js"),initFunction:"initFilters",routes:"/",displayName:"Home Page Filters"},{id:"categories-animation",loader:()=>import("./chunks/categories-animation-MIMDD4FS.js"),initFunction:"default",routes:"/",displayName:"Categories Animation"},{id:"section-renderer",loader:()=>import("./chunks/section-renderer-6WD7LGXD.js"),initFunction:"initSectionRenderer",routes:["/entries","/edition-01"],displayName:"Section Renderer"},{id:"entries-list-merge",loader:()=>import("./chunks/entries-list-merge-BNL5H6VV.js"),initFunction:"initEntriesListMerge",routes:["/entries","/entries-copy","/edition-01"],displayName:"Entries List Merge"},{id:"featured-entries-limit",loader:()=>import("./chunks/featured-entries-limit-QF6HLLEQ.js"),initFunction:"initFeaturedEntriesLimit",routes:["/entries","/entries-copy","/edition-01"],displayName:"Featured Entries Limit"},{id:"winner-position",loader:()=>import("./chunks/winners-7C5YFEZ5.js"),initFunction:"initWinnerItemPosition",routes:["/entries","/entries-copy","/edition-01"],displayName:"Winner Item Position"},{id:"entries-filters",loader:()=>import("./chunks/filters-E7CYKL2C.js"),initFunction:"initFilters",routes:["/entries","/entries-copy","/edition-01"],displayName:"Entries Page Filters"},{id:"entries-swiper",loader:()=>import("./chunks/image-swipers-65HDAFMH.js"),initFunction:"initSwiper",routes:["/entries","/entries-copy","/edition-01"],displayName:"Entries Swiper",args:["featured-entries"]},{id:"page-top-padding",loader:()=>import("./chunks/page-utils-SYCS7NTP.js"),initFunction:"setPagePageTopPadding",routes:["/entries/*","/winners/*","/entries-2026/*","/winners-2026/*"],displayName:"Page Top Padding"},{id:"entry-cms-page",loader:()=>import("./chunks/entry-cms-item-page-OL6WQQYZ.js"),initFunction:"entryCMSItemPage",routes:["/entries/*","/winners/*","/entries-2026/*","/winners-2026/*"],displayName:"Entry CMS Item Page"},{id:"thank-you",loader:()=>import("./chunks/thank-you-OA5ZHJZO.js"),initFunction:"initThankYou",routes:"/thank-you",displayName:"Thank You Page"}]};var h=e=>e.routes&&!p(e.routes)?{should:!1,reason:`Route mismatch (current: ${window.location.pathname})`}:e.selector&&!document.querySelector(e.selector)?{should:!1,reason:`Selector not found: ${e.selector}`}:{should:!0},F=async(e,o={})=>{let{maxRetries:n=1,retryDelay:r=1e3,debug:t=!1}=o,s=e.displayName||e.id,{should:u,reason:d}=h(e);if(!u)return t&&console.log(`[AsyncLoader] Skipping ${s}: ${d}`),{id:e.id,success:!0,skipped:!0,skipReason:d};let i=null,a=0;for(;a<=n;)try{t&&a>0&&console.log(`[AsyncLoader] Retry attempt ${a} for ${s}`);let m=(await e.loader())[e.initFunction];if(typeof m!="function")throw new Error(`Init function "${e.initFunction}" not found or not a function in module`);return e.args&&e.args.length>0?m(...e.args):m(),t&&console.log(`[AsyncLoader] Successfully loaded ${s}`),{id:e.id,success:!0}}catch(l){i=l,a++,a<=n&&await new Promise(m=>setTimeout(m,r))}return console.error(`[AsyncLoader] Failed to load ${s} after ${n+1} attempts:`,i),{id:e.id,success:!1,error:i}},y=async(e,o={})=>{let{debug:n=!1}=o;n&&console.log(`[AsyncLoader] Starting to load ${e.length} components in parallel`);let t=(await Promise.allSettled(e.map(i=>F(i,o)))).map((i,a)=>{if(i.status==="fulfilled")return i.value;let l=e[a];return console.error(`[AsyncLoader] Unexpected error loading ${l.displayName||l.id}:`,i.reason),{id:l.id,success:!1,error:i.reason,skipped:!1}}),s=t.filter(i=>i.success&&i.skipped!==!0).length,u=t.filter(i=>i.skipped===!0).length,d=t.filter(i=>i.success===!1).length;return(n||d>0)&&console.log(`[AsyncLoader] Load summary: ${s} successful, ${u} skipped, ${d} failed`),t},g=async(e,o={})=>{let n=e.filter(r=>r.routes?p(r.routes):!1);return y(n,o)},f=async(e,o={})=>y(e,o);var C=()=>new Promise(e=>{document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>e()):e()});console.log("Index.ts loaded");C().then(async()=>{let[e,o]=await Promise.all([f(c.global,{maxRetries:1,debug:!0}),g(c.pageSpecific,{maxRetries:1,debug:!0})]),r=[...e,...o].filter(t=>!t.success);r.length>0&&console.error("[App] Some components failed to load:",r.map(t=>t.id))});
+diff --git a/src/config/component-registry.ts b/src/config/component-registry.ts
+index 8860a21..7be292c 100644
+--- a/src/config/component-registry.ts
++++ b/src/config/component-registry.ts
+@@ -154,42 +154,42 @@ export const COMPONENT_REGISTRY: ComponentRegistry = {
+       id: 'section-renderer',
+       loader: () => import('../pages/entries/section-renderer'),
+       initFunction: 'initSectionRenderer',
+-      routes: ['/entries'],
++      routes: ['/entries', '/edition-01'],
+       displayName: 'Section Renderer',
+     },
+     {
+       id: 'entries-list-merge',
+       loader: () => import('../pages/entries/entries-list-merge'),
+       initFunction: 'initEntriesListMerge',
+-      routes: ['/entries', '/entries-copy'],
++      routes: ['/entries', '/entries-copy', '/edition-01'],
+       displayName: 'Entries List Merge',
+     },
+     {
+       id: 'featured-entries-limit',
+       loader: () => import('../pages/entries/featured-entries-limit'),
+       initFunction: 'initFeaturedEntriesLimit',
+-      routes: ['/entries', '/entries-copy'],
++      routes: ['/entries', '/entries-copy', '/edition-01'],
+       displayName: 'Featured Entries Limit',
+     },
+     {
+       id: 'winner-position',
+       loader: () => import('../pages/entries/winners'),
+       initFunction: 'initWinnerItemPosition',
+-      routes: ['/entries', '/entries-copy'],
++      routes: ['/entries', '/entries-copy', '/edition-01'],
+       displayName: 'Winner Item Position',
+     },
+     {
+       id: 'entries-filters',
+       loader: () => import('../components/filters'),
+       initFunction: 'initFilters',
+-      routes: ['/entries', '/entries-copy'],
++      routes: ['/entries', '/entries-copy', '/edition-01'],
+       displayName: 'Entries Page Filters',
+     },
+     {
+       id: 'entries-swiper',
+       loader: () => import('../pages/entries/image-swipers'),
+       initFunction: 'initSwiper',
+-      routes: ['/entries', '/entries-copy'],
++      routes: ['/entries', '/entries-copy', '/edition-01'],
+       displayName: 'Entries Swiper',
+       args: ['featured-entries'],
+     },
+@@ -199,14 +199,14 @@ export const COMPONENT_REGISTRY: ComponentRegistry = {
+       id: 'page-top-padding',
+       loader: () => import('../utils/page-utils'),
+       initFunction: 'setPagePageTopPadding',
+-      routes: ['/entries/*', '/winners/*'],
++      routes: ['/entries/*', '/winners/*', '/entries-2026/*', '/winners-2026/*'],
+       displayName: 'Page Top Padding',
+     },
+     {
+       id: 'entry-cms-page',
+       loader: () => import('../pages/entries (single)/entry-cms-item-page'),
+       initFunction: 'entryCMSItemPage',
+-      routes: ['/entries/*', '/winners/*'],
++      routes: ['/entries/*', '/winners/*', '/entries-2026/*', '/winners-2026/*'],
+       displayName: 'Entry CMS Item Page',
+     },
+ 
+diff --git a/src/pages/entries (single)/entry-cms-item-page.ts b/src/pages/entries (single)/entry-cms-item-page.ts
+index 00f42b2..4f50cb7 100644
+--- a/src/pages/entries (single)/entry-cms-item-page.ts	
++++ b/src/pages/entries (single)/entry-cms-item-page.ts	
+@@ -29,7 +29,7 @@ const mergeCMSLists = (): HTMLElement | null => {
+  * List should be ordered by category and then position within category.
+  */
+ const orderWinnerCMSList = () => {
+-  if (!isPage(['/winners/*'])) return;
++  if (!isPage(['/winners/*', '/winners-2026/*'])) return;
+ 
+   const SELECTORS = {
+     CMS_LIST: CMS_LIST_SELECTOR,
+-- 
+2.43.0
+
